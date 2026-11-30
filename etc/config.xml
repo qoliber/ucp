@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--
+Qoliber Open Source Software
+Package: Qoliber_Ucp
+Copyright (c) 2026 Qoliber (https://qoliber.com)
+License: MIT, see LICENSE.md
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <qoliber_ucp>
+            <general>
+                <enabled>0</enabled>
+                <platform_profiles>{}</platform_profiles>
+            </general>
+        </qoliber_ucp>
+    </default>
+</config>

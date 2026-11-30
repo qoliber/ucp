@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!--
+Qoliber Open Source Software
+Package: Qoliber_Ucp
+Copyright (c) 2026 Qoliber (https://qoliber.com)
+License: MIT, see LICENSE.md
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd">
+    <router id="standard">
+        <route id="ucp" frontName="ucp">
+            <module name="Qoliber_Ucp"/>
+        </route>
+    </router>
+</config>

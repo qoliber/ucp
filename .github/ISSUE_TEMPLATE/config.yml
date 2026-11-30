@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://github.com/qoliber/ucp#readme
+    about: Installation, configuration, usage and troubleshooting.
+  - name: Report a security vulnerability
+    url: https://github.com/qoliber/ucp/security/advisories/new
+    about: Report security problems privately, never in a public issue.
+  - name: Commercial support
+    url: https://qoliber.com
+    about: Custom work and support from Qoliber.

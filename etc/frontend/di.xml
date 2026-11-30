@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+Qoliber Open Source Software
+Package: Qoliber_Ucp
+Copyright (c) 2026 Qoliber (https://qoliber.com)
+License: MIT, see LICENSE.md
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Framework\App\Router\Base">
+        <plugin name="qoliber_ucp_discovery" type="Qoliber\Ucp\Plugin\DiscoveryRoute" sortOrder="5"/>
+    </type>
+    <type name="Magento\Framework\Session\SessionStartChecker">
+        <plugin name="qoliber_ucp_stateless_session" type="Qoliber\Ucp\Plugin\StatelessSession"/>
+    </type>
+</config>

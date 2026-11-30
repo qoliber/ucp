@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<!--
+Qoliber Open Source Software
+Package: Qoliber_Ucp
+Copyright (c) 2026 Qoliber (https://qoliber.com)
+License: MIT, see LICENSE.md
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="qoliber" translate="label" sortOrder="999">
+            <label>Qoliber</label>
+        </tab>
+        <section id="qoliber_ucp" translate="label" sortOrder="990" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>UCP Catalog</label>
+            <tab>qoliber</tab>
+            <resource>Qoliber_Ucp::config</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Catalog Agent Access</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable UCP Catalog</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Publishes public guest catalog search, lookup and product detail. Requires HTTPS and configured platform profiles. Not served on stores where Adobe Commerce category permissions or B2B shared catalogs are active.</comment>
+                </field>
+                <field id="platform_profiles" translate="label comment" type="textarea" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Cached Platform Profiles (JSON)</label>
+                    <backend_model>Qoliber\Ucp\Model\Config\Backend\PlatformProfiles</backend_model>
+                    <comment>JSON object keyed by each platform HTTPS /.well-known/ucp URI, at most 64 KiB. Maintain verified profile snapshots here during platform onboarding. Unknown profiles are rejected without a remote fetch.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

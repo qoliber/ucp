@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!--
+Qoliber Open Source Software
+Package: Qoliber_Ucp
+Copyright (c) 2026 Qoliber (https://qoliber.com)
+License: MIT, see LICENSE.md
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="Magento_Backend::stores">
+                    <resource id="Magento_Backend::stores_settings">
+                        <resource id="Magento_Config::config">
+                            <resource id="Qoliber_Ucp::config" title="UCP Catalog Configuration" sortOrder="990"/>
+                        </resource>
+                    </resource>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>

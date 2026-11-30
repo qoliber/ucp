@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+Qoliber Open Source Software
+Package: Qoliber_Ucp
+Copyright (c) 2026 Qoliber (https://qoliber.com)
+License: MIT, see LICENSE.md
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Guest permission systems UCP cannot evaluate: while one is active on a store, UCP does not serve it. -->
+    <type name="Qoliber\Ucp\Model\GuestCatalogPolicy">
+        <arguments>
+            <argument name="restrictions" xsi:type="array">
+                <item name="Magento_CatalogPermissions" xsi:type="string">catalog/magento_catalogpermissions/enabled</item>
+                <item name="Magento_SharedCatalog" xsi:type="string">btob/website_configuration/sharedcatalog_active</item>
+            </argument>
+        </arguments>
+    </type>
+</config>
