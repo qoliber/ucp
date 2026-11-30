@@ -4,26 +4,28 @@ All notable changes to `qoliber/ucp` are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [1.1.0] - Unreleased
+## [1.0.0] - 2026-11-30
 
-The audit fixes of the SEO Suite review (2026-11), ported onto the work prepared after 1.0.0 (2026-10-13), and the
-UCP MCP integration from the m2-ucp development repository (2026-11-26). Not tagged: held until the standalone package
-is verified.
+The first open-source release, under the MIT licence. Earlier versions were released privately; their notes follow below.
 
 ### Added
-
 - **`Protocol::negotiateProfile()` is public**, so the optional `qoliber/ucp-mcp` transport negotiates the catalog
   capability from the same onboarded platform profiles as the REST endpoints. `qoliber/ucp-mcp` requires 1.1.
 
-### Security
-
-- **UCP no longer publishes a store whose guest catalog is narrowed by a permission system it cannot evaluate.** With
-  Adobe Commerce category permissions or B2B shared catalogs enabled on a store, discovery and every catalog operation
-  answer `404 catalog_restricted` instead of listing products those guests cannot see. Another private-catalog module
-  can be added to the `restrictions` argument of `Qoliber\Ucp\Model\GuestCatalogPolicy` in `di.xml`.
+### Changed
+- **Variant options and option values carry the attribute option's stable `id`** next to the label, so values that
+  share a label can be told apart. A selection may name the `id`; it is then matched by `id`, otherwise by name and
+  label. A selection repeated identically counts once; two different values of one option are still refused.
+- Category filters and product `categories` come from Magento's category product index: an anchor category matches
+  its subcategories' products, and inactive categories and categories outside the store's root match nothing.
+- Configurable parents, children, categories, catalog-rule prices and stock statuses load in shared batches: a search
+  page of 30 configurables takes about 110 queries (the test budget is 150). Products without a fixed product tax
+  value are found with one batched query.
+- Every request is bounded by the 1,000-variant work budget: a product that cannot fit is reported with
+  `catalog_request_limit` and search always advances through its cursor.
+- Requires `laminas/laminas-http`, whose header exceptions the endpoints translate.
 
 ### Fixed
-
 - **The wrong kind of GID no longer resolves.** A Product GID of a child that is not visible on its own resolved to the
   parent's variant, and a Variant GID of a configurable reached the projection; both now return `not_found`. Every
   identifier UCP publishes still resolves, and a SKU resolves either way.
@@ -38,23 +40,13 @@ is verified.
 - A malformed `UCP-Agent`, `Request-Id` or `Content-Type` header value answers HTTP 400 (`invalid_profile_url`,
   `invalid_request_id` or `invalid_request`) instead of a server error written to the Magento log.
 
-### Changed
-- Released under the MIT licence; the source is public at https://github.com/qoliber/ucp
-
-- **Variant options and option values carry the attribute option's stable `id`** next to the label, so values that
-  share a label can be told apart. A selection may name the `id`; it is then matched by `id`, otherwise by name and
-  label. A selection repeated identically counts once; two different values of one option are still refused.
-- Category filters and product `categories` come from Magento's category product index: an anchor category matches
-  its subcategories' products, and inactive categories and categories outside the store's root match nothing.
-- Configurable parents, children, categories, catalog-rule prices and stock statuses load in shared batches: a search
-  page of 30 configurables takes about 110 queries (the test budget is 150). Products without a fixed product tax
-  value are found with one batched query.
-- Every request is bounded by the 1,000-variant work budget: a product that cannot fit is reported with
-  `catalog_request_limit` and search always advances through its cursor.
-- Requires `laminas/laminas-http`, whose header exceptions the endpoints translate.
+### Security
+- **UCP no longer publishes a store whose guest catalog is narrowed by a permission system it cannot evaluate.** With
+  Adobe Commerce category permissions or B2B shared catalogs enabled on a store, discovery and every catalog operation
+  answer `404 catalog_restricted` instead of listing products those guests cannot see. Another private-catalog module
+  can be added to the `restrictions` argument of `Qoliber\Ucp\Model\GuestCatalogPolicy` in `di.xml`.
 
 ### Tests
-
 - Unit: the guest catalog policy, the RFC 8941 parser, option value ids (a selection by `id` among values sharing a
   label), member order, two values of one option, availability signals under partial selection, profile values that
   are not a JSON object, selection validation (`id` type and length, identical repeats).
@@ -62,9 +54,11 @@ is verified.
   controllers and discovery), `testWrongGidKindDoesNotResolve`, selection on a real configurable by reversed members
   and by value `id`; existing detail tests expect the option value `id` in `selected` and `options`.
 
-## [1.0.0] - 2026-10-09
+## Earlier private releases
 
-### Added
+### Private release 1.0.0 - 2026-10-09
+
+#### Added
 
 - Discovery for AI shopping agents at `/.well-known/ucp`, following the UCP 2026-08-25 catalog specification.
 - Catalog search, batch lookup and product detail with guest prices, localized product data, configurable variants, option selection and website stock.
@@ -72,7 +66,7 @@ is verified.
 - Lookups with more than 50 IDs return a `request_too_large` error.
 - Unreadable platform profiles are written to the Magento log.
 
-### Changed
+#### Changed
 
 - Settings moved to **Stores → Configuration → Qoliber → UCP Catalog**. Saved settings carry over.
 - Products with more than 200 variants are skipped in search and lookup with a `catalog_complexity_limit` message instead of failing the whole response.
@@ -86,7 +80,7 @@ is verified.
 - Requires `magento/module-backend`, `magento/module-catalog-rule` and `magento/module-inventory-sales`.
 - Fixed product tax pricing also requires `magento/module-weee` and `magento/module-quote`.
 
-### Fixed
+#### Fixed
 
 - Configurable variants are unavailable when their parent is out of stock.
 - Prices include fixed product tax according to catalog display and VAT settings, before currency conversion and rounding.
